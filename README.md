@@ -1,5 +1,25 @@
 # Handwriting Rating
 
+## What the saved model actually recognizes
+
+The May 2025 weights recognized 9,908 of 10,000 MNIST test images (99.08%)
+and 80 of 110 handwritten digits from one writer (72.73%). All 11 nines
+were wrong. The model called eight of them eights and the other three ones.
+I would collect examples from more writers before generalizing beyond this sample.
+
+Run `python evaluate_checkpoint.py` from this repository with Python 3.13,
+PyTorch 2.15 CPU, NumPy 2.5 and Pillow 13. The script loads only tensor weights,
+prints their checksum and writes [per-image results](personal-predictions.csv).
+Rows follow sorted JPG paths by digit and filename. The sample images are resized
+to 28 × 28 with bilinear interpolation, converted to grayscale and inverted.
+Each image counts once. For example, 80 / 110 is independent of batch order.
+
+The historical notebooks show different runs and average batch percentages
+without weighting the last short batch. Their numbers do not measure this
+checkpoint by the same procedure. MNIST test performance informed model selection.
+Keep new writers out of both training and model choice for a fresh validation.
+This task measures recognition of digits, not the legibility of prose.
+
 This repository contains a project for handwriting recognition utilizing the MNIST dataset with PyTorch. The project explores three different models with varying complexity, evaluates their performance, and makes predictions on a custom dataset.
 
 ## Table of Contents
